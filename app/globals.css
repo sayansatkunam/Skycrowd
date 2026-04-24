@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --g: #00C97A;
+  --n: #0C1B2E;
+  --cr: #F9F8F5;
+  --st: #8C8880;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cr);
+  color: var(--n);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Typography ── */
+.font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+/* ── Reveal animations ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ── Nav underline ── */
+.nav-link {
+  position: relative;
+  padding-bottom: 2px;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--g);
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--g);
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 13px 28px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn-primary:hover { background: #00A865; transform: translateY(-1px); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--n);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 12px 27px;
+  border: 1px solid #D0CEC9;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-secondary:hover { border-color: var(--n); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 12px 27px;
+  border: 1px solid rgba(255,255,255,0.4);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.8); }
+
+/* ── Section labels ── */
+.label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--g);
+}
+
+/* ── Divider ── */
+.divider {
+  width: 36px;
+  height: 1.5px;
+  background: var(--g);
+  margin: 16px 0;
+}
+
+/* ── Cards ── */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(12, 27, 46, 0.08);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #F0EEE9; }
+::-webkit-scrollbar-thumb { background: var(--g); border-radius: 2px; }
+
+/* ── Prose ── */
+.prose-article p { margin-bottom: 1.25rem; line-height: 1.85; color: #3A3530; }
+.prose-article h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; font-weight: 400; color: var(--n); margin: 2.5rem 0 1rem; }
+.prose-article h3 { font-weight: 600; font-size: 1rem; color: var(--n); margin: 2rem 0 0.75rem; }
+.prose-article ul { margin: 1rem 0 1.25rem 1.25rem; }
+.prose-article ul li { list-style: disc; color: #3A3530; line-height: 1.75; margin-bottom: 0.5rem; font-size: 0.9375rem; }
+.prose-article strong { color: var(--n); font-weight: 600; }
+
+/* ── FAQ accordion ── */
+.faq-item { border-bottom: 1px solid #E8E6E0; }
+.faq-q { width: 100%; text-align: left; padding: 18px 0; display: flex; align-items: center; justify-content: space-between; background: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.9375rem; font-weight: 500; color: var(--n); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; font-size: 0.9rem; color: #5A5550; line-height: 1.75; }
+.faq-a.open { max-height: 400px; padding-bottom: 18px; }
