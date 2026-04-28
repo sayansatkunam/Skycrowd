@@ -1,363 +1,313 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
-import { PROPERTIES, TEAM, PARTNERS, ARTICLES, STANDORTE, CONTACT } from "@/lib/data"
-import PropCard from "@/components/PropCard"
+import Reveal from "@/components/Reveal"
+import PropertyCard from "@/components/PropertyCard"
+import FAQ from "@/components/FAQ"
+import MarktreportForm from "@/components/MarktreportForm"
+import { PROPERTIES, ARTICLES, TESTIMONIALS, STATS, PARTNERS, CONTACT } from "@/lib/data"
+import { meta, faqSchema } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Skycrowd Immobilien – Ihr Premium-Partner für Ankauf, Verkauf & Finanzierung in der Schweiz",
-  description: "Nachhaltige Werte. Zukunftsorientierte Visionen. Eidg. anerkannte Immobilienbewertung, diskrete Vermarktung und individuelle Finanzierungslösungen – Skycrowd Immobilien.",
-}
+export const metadata = meta({
+  title: "Skycrowd AG — Premium Immobilien Bern, Köniz, Liebefeld",
+  description: "Premium Immobilienvermittlung, discrete Off-Market-Verkäufe und unabhängige Finanzierungsberatung. Im Raum Bern verwurzelt, schweizweit aktiv.",
+  path: "/",
+})
+
+const FAQS = [
+  { q: "Wie läuft eine Immobilienbewertung bei Skycrowd ab?",
+    a: "Sie geben uns Eckdaten zu Lage, Fläche, Baujahr und Zustand. Innerhalb von 24 Stunden erhalten Sie eine fundierte Markteinschätzung auf Basis vergleichbarer Transaktionen, hedonischer Modelle und unserer Marktkenntnis im Raum Bern. Anschliessend besprechen wir Strategie und Zeithorizont in einem persönlichen Gespräch — vertraulich und unverbindlich." },
+  { q: "Ist die Bewertung wirklich kostenlos und unverbindlich?",
+    a: "Ja. Online-Bewertung und Erstgespräch sind kostenlos. Erst bei einem konkreten Vermarktungsmandat wird ein Mandatsvertrag geschlossen. Sie sind in keiner Phase zu einer Beauftragung verpflichtet." },
+  { q: "Was bedeutet Off-Market-Verkauf?",
+    a: "Eine Liegenschaft wird gezielt an einen vorqualifizierten Käuferkreis vermittelt — nicht öffentlich auf Plattformen ausgeschrieben. Vorteile: Diskretion, kürzere Verkaufszyklen und Schutz vor unseriösen Anfragen. Geeignet bei sensiblen Lebenssituationen, hochwertigen Objekten oder Verkäufen aus Zeitgründen." },
+  { q: "In welchen Regionen ist Skycrowd aktiv?",
+    a: "Heimmarkt ist Köniz, Liebefeld, Bern, Belp, Ostermundigen und das gesamte Bern-Mittelland. Bei Mehrfamilienhäusern, Renditeliegenschaften und exklusiven Mandaten arbeiten wir schweizweit, mit Schwerpunkt Bern, Zürich und Zug." },
+  { q: "Welche Liegenschaften vermittelt Skycrowd?",
+    a: "Eigentumswohnungen, Einfamilien- und Mehrfamilienhäuser, Bauland und Renditeliegenschaften — in allen Preislagen. Spezialisiert sind wir auf Premium-Segment und institutionelle Investoren." },
+  { q: "Bietet Skycrowd auch Finanzierungsberatung?",
+    a: "Ja. Als unabhängiger Partner verhandeln wir mit über 25 Banken und Versicherungen die optimale Hypothekarstrategie — von SARON über Festhypothek bis zu Tranchen-Mix und Pensionskassenoptimierung." },
+]
 
 export default function Home() {
-  const featProp = PROPERTIES.slice(0, 3)
-  const featArt = ARTICLES.slice(0, 3)
-
   return (
     <>
-      {/* ─── HERO ──────────────────────────────────────────── */}
-      <section className="relative min-h-screen bg-navy overflow-hidden flex flex-col">
-        {/* Subtle grid */}
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,201,122,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(0,201,122,0.035)_1px,transparent_1px)] bg-[size:72px_72px]" />
-        {/* Noise grain */}
-        <div className="absolute inset-0 opacity-[0.02] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjY1IiBudW1PY3RhdmVzPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNhKSIvPjwvc3ZnPg==')]" />
-        {/* Left accent */}
-        <div className="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-green-DEFAULT/30 to-transparent" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(FAQS)) }} />
 
-        <div className="relative flex-1 flex flex-col justify-center max-w-7xl mx-auto w-full px-6 lg:px-10 pt-28 pb-0">
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
-            {/* Left col */}
-            <div className="lg:col-span-7">
-              <p className="label text-green-DEFAULT mb-8 tracking-[0.25em]">Immobilien Schweiz · Bern · Köniz · Zürich</p>
-              <h1 className="font-serif font-light text-white leading-[0.95]">
-                <span className="block text-[clamp(3rem,7vw,5.5rem)]">Nachhaltige</span>
-                <span className="block text-[clamp(3rem,7vw,5.5rem)] text-green-DEFAULT italic">Werte.</span>
-                <span className="block text-[clamp(3rem,7vw,5.5rem)] mt-1">Zukunfts­</span>
-                <span className="block text-[clamp(3rem,7vw,5.5rem)]">orientierte</span>
-                <span className="block text-[clamp(3rem,7vw,5.5rem)] text-green-DEFAULT italic">Visionen.</span>
-              </h1>
-            </div>
-
-            {/* Right col */}
-            <div className="lg:col-span-5">
-              <div className="border-l-2 border-green-DEFAULT pl-7 mb-10">
-                <p className="text-white/90 text-[1.05rem] font-light leading-relaxed mb-2">
-                  Immobilien – Ankauf, Verkauf & Finanzierung.
-                </p>
-                <p className="text-white/50 text-[0.9rem] leading-relaxed">
-                  Mit eidg. Bewertungsexpertise und bankenseitigem Know-how gestalten wir Ihre Immobilienzukunft.
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-3 mb-10">
-                <Link href="/kontakt" className="btn-primary self-start">
-                  Kostenlose Immobilienbewertung
-                </Link>
-                <Link href="/projekte" className="btn-ghost self-start">
-                  Unsere Referenzen ansehen
-                </Link>
-              </div>
-
-              <div className="flex flex-col gap-2.5">
-                <a href={`tel:${CONTACT.phoneRaw}`} className="flex items-center gap-3 text-white/45 hover:text-green-DEFAULT transition-colors text-[13px]">
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
-                  {CONTACT.phone}
-                </a>
-                <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-3 text-white/45 hover:text-green-DEFAULT transition-colors text-[13px]">
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                  {CONTACT.email}
-                </a>
-              </div>
-            </div>
-          </div>
+      {/* HERO */}
+      <section className="relative min-h-[88vh] flex items-end overflow-hidden bg-ink">
+        <div className="absolute inset-0">
+          <Image
+            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2400&q=80&auto=format&fit=crop"
+            alt="Premium Liegenschaft im Raum Bern"
+            fill
+            priority
+            className="object-cover opacity-65"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/30" />
         </div>
+        <div className="relative max-w-[1400px] mx-auto px-5 lg:px-10 pb-20 lg:pb-28 pt-24 w-full">
+          <Reveal>
+            <p className="font-mono text-[11px] tracking-[0.22em] uppercase text-cream/80 mb-6">— Skycrowd AG · Köniz · Seit 2025</p>
+            <h1 className="font-serif font-light text-white leading-[0.95] text-[clamp(2.6rem,6.5vw,5.5rem)] max-w-5xl">
+              Schweizer Immobilien.<br/>
+              <em className="font-serif italic text-cream/95">Mit Substanz vermittelt.</em>
+            </h1>
+            <p className="mt-7 text-cream/85 text-lg lg:text-xl max-w-2xl leading-relaxed font-light">
+              Diskreter Verkauf, gezielte Vermittlung und strategische Finanzierungsberatung — im Raum Bern verwurzelt, schweizweit aktiv.
+            </p>
+            <div className="mt-10 flex flex-col sm:flex-row gap-4">
+              <Link href="/bewertung" className="inline-flex items-center justify-center bg-white text-ink px-7 py-4 text-[13px] font-medium tracking-wide hover:bg-cream transition-colors">
+                Kostenlose Bewertung starten
+                <svg className="ml-2 w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+              </Link>
+              <Link href="/projekte" className="inline-flex items-center justify-center border border-white/40 text-white px-7 py-4 text-[13px] font-medium tracking-wide hover:bg-white/10 transition-colors">
+                Referenzen ansehen
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
-        {/* Stats bar */}
-        <div className="relative w-full border-t border-white/8 grid grid-cols-2 md:grid-cols-4 mt-16">
-          {[
-            { n: "15+", l: "Jahre Erfahrung" },
-            { n: "7+", l: "Erfolgreich vermittelt" },
-            { n: "Eidg.", l: "Bewertungsexperte" },
-            { n: "100%", l: "Persönliche Betreuung" },
-          ].map((s) => (
-            <div key={s.l} className="text-center py-7 border-r border-white/8 last:border-r-0 [&:nth-child(2)]:border-r-0 md:[&:nth-child(2)]:border-r">
-              <p className="font-serif text-[2.2rem] font-light text-green-DEFAULT leading-none">{s.n}</p>
-              <p className="text-[11px] text-white/40 mt-2 tracking-wide">{s.l}</p>
+      {/* STATS BAR */}
+      <section className="border-y border-line bg-white">
+        <div className="max-w-[1400px] mx-auto px-5 lg:px-10 grid grid-cols-2 lg:grid-cols-4 divide-x divide-line">
+          {STATS.map(s => (
+            <div key={s.label} className="px-5 lg:px-8 py-7 lg:py-10">
+              <p className="font-serif text-3xl lg:text-5xl font-light text-brand">{s.value}</p>
+              <p className="text-[12px] text-ink-muted mt-2 leading-tight">{s.label}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* ─── SERVICES ──────────────────────────────────────── */}
-      <section className="py-28 bg-cream">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-6">
-            <div className="max-w-lg">
-              <p className="label mb-4">Unsere Leistungen</p>
-              <h2 className="font-serif font-light text-navy text-4xl md:text-5xl leading-tight">
-                Ihr vollständiger<br /><em>Immobilien-Partner</em>
-              </h2>
-              <div className="divider" />
-            </div>
-            <p className="text-stone-500 text-[14px] leading-relaxed max-w-xs">
-              Wir sind der einzige Anbieter in der Region, der Ankauf, Verkauf und Finanzierung aus einer Hand anbietet.
+      {/* INTRO — short */}
+      <section className="py-24 lg:py-36 bg-cream">
+        <div className="max-w-[1100px] mx-auto px-5 lg:px-10">
+          <Reveal>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-brand mb-5">— Wer wir sind</p>
+            <h2 className="font-serif font-light text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.05] text-ink">
+              Skycrowd ist ein <em className="italic">unabhängiges</em> Schweizer Haus für Immobilien­vermittlung und Finanzierung.
+            </h2>
+            <p className="mt-7 text-lg text-ink-muted leading-relaxed max-w-2xl">
+              Mit Sitz in Köniz arbeiten wir für Eigentümer, Käufer und Investoren, die Substanz, Diskretion und einen klaren Prozess erwarten. Kein Massengeschäft, keine Rabattschlachten, keine Kompromisse beim Mandatsverständnis.
             </p>
-          </div>
+            <Link href="/ueber-uns" className="btn-text mt-8 inline-flex">Mehr über Skycrowd <span className="ml-2">→</span></Link>
+          </Reveal>
+        </div>
+      </section>
 
-          <div className="grid md:grid-cols-3 gap-0 border border-stone-200">
+      {/* LEISTUNGEN — 3 cards */}
+      <section className="py-24 lg:py-32 bg-white">
+        <div className="max-w-[1400px] mx-auto px-5 lg:px-10">
+          <Reveal>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-brand mb-5">— Leistungen</p>
+            <h2 className="font-serif font-light text-[clamp(2rem,4vw,3.4rem)] leading-[1.05] mb-16 max-w-3xl">Drei Säulen. Ein Anspruch: Substanz.</h2>
+          </Reveal>
+          <div className="grid lg:grid-cols-3 gap-px bg-line">
             {[
-              {
-                num: "01", icon: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6",
-                title: "Immobilien verkaufen",
-                desc: "Präzise Bewertung, professionelle Vermarktung und diskrete Käufersuche – vom Erstgespräch bis zum Notartermin.",
-                href: "/immobilien-verkaufen",
-                cta: "Immobilie bewerten lassen",
-              },
-              {
-                num: "02", icon: "M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z",
-                title: "Immobilien kaufen & ankaufen",
-                desc: "Eigenheim oder Renditeobjekt: Wir erschliessen On-Market- und Off-Market-Angebote für Sie – auch Mehrfamilienhäuser.",
-                href: "/immobilien-kaufen",
-                cta: "Suchauftrag erteilen",
-              },
-              {
-                num: "03", icon: "M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z",
-                title: "Finanzierung & Hypothek",
-                desc: "SARON oder Festhypothek, Tragbarkeit, Amortisation – individuelle Lösungen aus 10+ Jahren Banking-Erfahrung.",
-                href: "/finanzierung",
-                cta: "Finanzierung berechnen",
-              },
-            ].map((s, i) => (
-              <Link key={s.title} href={s.href} className={`group block p-10 border-stone-200 hover:bg-navy transition-colors duration-300 ${i < 2 ? "border-r" : ""}`}>
-                <div className="flex items-start justify-between mb-8">
-                  <span className="font-serif text-6xl font-light text-stone-100 group-hover:text-white/10 transition-colors leading-none">{s.num}</span>
-                  <div className="w-10 h-10 border border-stone-200 group-hover:border-green-DEFAULT flex items-center justify-center transition-colors">
-                    <svg className="w-5 h-5 text-green-DEFAULT" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={s.icon} />
-                    </svg>
-                  </div>
-                </div>
-                <h3 className="font-serif text-xl font-light text-navy group-hover:text-white transition-colors mb-3">{s.title}</h3>
-                <p className="text-stone-500 group-hover:text-white/60 text-[13px] leading-relaxed transition-colors mb-6">{s.desc}</p>
-                <span className="text-green-DEFAULT text-[12px] font-medium flex items-center gap-2 group-hover:gap-3 transition-all">
-                  {s.cta} <span className="text-lg leading-none">→</span>
-                </span>
+              { href: "/immobilien-verkaufen", title: "Verkaufen", lead: "Discrete Vermarktung mit Off-Market-Option, professioneller Inszenierung und vorqualifiziertem Käuferkreis.", num: "01" },
+              { href: "/immobilien-kaufen", title: "Kaufen", lead: "Zugang zu Objekten ausserhalb der Plattformen — vom Erstwohnsitz bis zur Renditeliegenschaft.", num: "02" },
+              { href: "/finanzierung", title: "Finanzieren", lead: "Unabhängige Hypothekarstrategie. Über 25 Bankenpartner, transparente Konditionsanalyse, langfristig gedacht.", num: "03" },
+            ].map((c, i) => (
+              <Reveal key={c.href} delay={i * 100}>
+                <Link href={c.href} className="block bg-white p-9 lg:p-12 hover:bg-cream transition-colors h-full group">
+                  <p className="font-mono text-[10px] tracking-[0.18em] text-ink-mute2 mb-8">{c.num}</p>
+                  <h3 className="font-serif text-3xl lg:text-4xl font-light mb-5 group-hover:text-brand transition-colors">{c.title}</h3>
+                  <p className="text-ink-muted leading-relaxed mb-8 text-[14px]">{c.lead}</p>
+                  <span className="text-[12px] text-brand inline-flex items-center font-medium tracking-wide">Mehr erfahren <span className="ml-2 group-hover:translate-x-1 transition-transform inline-block">→</span></span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* BEWERTUNG CTA */}
+      <section className="py-24 lg:py-32 bg-ink text-white">
+        <div className="max-w-[1100px] mx-auto px-5 lg:px-10 text-center">
+          <Reveal>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-white/60 mb-5">— Sofort-Bewertung</p>
+            <h2 className="font-serif font-light text-[clamp(2rem,4.5vw,4rem)] leading-[1.05] mb-7">
+              In 60 Sekunden zur fundierten <em className="italic">Markteinschätzung</em>.
+            </h2>
+            <p className="text-cream/75 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
+              Datenbasierte Erstindikation auf Basis vergleichbarer Transaktionen — vertraulich, unverbindlich, innerhalb von 24 Stunden auf Ihrem Schreibtisch.
+            </p>
+            <Link href="/bewertung" className="inline-flex items-center bg-white text-ink px-8 py-4 text-[13px] font-medium tracking-wide hover:bg-cream transition-colors">
+              Bewertung kostenlos starten
+              <svg className="ml-2 w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* FEATURED PROJEKTE */}
+      <section className="py-24 lg:py-32 bg-cream">
+        <div className="max-w-[1400px] mx-auto px-5 lg:px-10">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-4">
+            <Reveal>
+              <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-brand mb-4">— Auswahl Referenzen</p>
+              <h2 className="font-serif font-light text-[clamp(2rem,4vw,3.4rem)] leading-[1.05]">Vermittelt. Verkauft. Vertraut.</h2>
+            </Reveal>
+            <Link href="/projekte" className="btn-text">Alle Projekte <span className="ml-2">→</span></Link>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {PROPERTIES.slice(0, 3).map((p, i) => (
+              <Reveal key={p.id} delay={i * 80}>
+                <PropertyCard p={p} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* MARKTREPORT — DIFFERENTIATOR */}
+      <section className="py-24 lg:py-32 bg-white">
+        <div className="max-w-[1400px] mx-auto px-5 lg:px-10 grid lg:grid-cols-2 gap-14 items-center">
+          <Reveal>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-brand mb-5">— Skycrowd Marktreport</p>
+            <h2 className="font-serif font-light text-[clamp(2rem,4vw,3.4rem)] leading-[1.05] mb-7">
+              Marktdaten, die <em className="italic">vor</em> der nächsten Entscheidung kommen.
+            </h2>
+            <p className="text-ink-muted text-lg leading-relaxed mb-7">
+              Vier Mal im Jahr versenden wir den Skycrowd Marktreport: Preisentwicklung, Transaktions­volumen, Zinsausblick und regionale Indikatoren — datengestützt aufbereitet.
+            </p>
+            <ul className="space-y-3 mb-2">
+              {[
+                "Quartalsweise Preisentwicklung nach Region und Segment",
+                "Hypothekarzinsen, Spreads und Bankenausblick",
+                "Transaktionsvolumen Bern-Mittelland und Schweiz",
+                "Konkrete Handlungsoptionen für Eigentümer und Käufer",
+              ].map(b => (
+                <li key={b} className="flex gap-3 text-[14px] text-ink leading-relaxed">
+                  <span className="text-brand mt-1">→</span><span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={150}>
+            <MarktreportForm />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* HEIMMARKT */}
+      <section className="py-24 lg:py-32 bg-ink text-white">
+        <div className="max-w-[1400px] mx-auto px-5 lg:px-10">
+          <Reveal>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-cream/60 mb-5">— Heimmarkt</p>
+            <h2 className="font-serif font-light text-[clamp(2rem,4.5vw,4rem)] leading-[1.05] mb-12 max-w-3xl">Köniz und Liebefeld kennen wir <em className="italic">besser als jede Plattform</em>.</h2>
+          </Reveal>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10">
+            {[
+              { o: "Köniz", h: "/standorte/koeniz", n: "01", t: "Hauptsitz · Markt-Tiefe seit Tag 1" },
+              { o: "Liebefeld", h: "/standorte/liebefeld", n: "02", t: "Premium-Wohnlagen · Hochwertige Bausubstanz" },
+              { o: "Bern", h: "/standorte/bern", n: "03", t: "Stadtwohnungen · Renditeobjekte" },
+              { o: "Belp", h: "/standorte/belp", n: "04", t: "Familienhäuser · Aaretal-Lagen" },
+            ].map(s => (
+              <Link key={s.o} href={s.h} className="bg-ink hover:bg-ink-soft transition-colors p-7 lg:p-9 group">
+                <p className="font-mono text-[10px] tracking-[0.18em] text-cream/40 mb-7">{s.n}</p>
+                <h3 className="font-serif text-3xl lg:text-4xl font-light mb-3 group-hover:text-cream transition-colors">{s.o}</h3>
+                <p className="text-cream/60 text-[13px] leading-relaxed mb-6">{s.t}</p>
+                <span className="text-[11px] text-cream inline-flex items-center font-medium tracking-wide">Standort öffnen <span className="ml-1.5 group-hover:translate-x-1 transition-transform">→</span></span>
               </Link>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ─── PROJECTS ──────────────────────────────────────── */}
-      <section className="py-28 bg-navy">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-8">
-            <div>
-              <p className="label text-green-DEFAULT mb-4">Erfolgreich vermittelt</p>
-              <h2 className="font-serif font-light text-white text-4xl md:text-5xl">
-                Unsere <em className="text-green-DEFAULT">Referenzen</em>
-              </h2>
-            </div>
-            <Link href="/projekte" className="btn-ghost self-start md:self-auto">Alle Projekte ansehen</Link>
-          </div>
-          <div className="grid md:grid-cols-3 gap-5">
-            {featProp.map(p => <PropCard key={p.id} p={p} dark />)}
+          <div className="text-center mt-12">
+            <Link href="/projekte" className="btn-text text-cream/80 hover:text-white">Alle Standorte <span className="ml-2">→</span></Link>
           </div>
         </div>
       </section>
 
-      {/* ─── WHY US ────────────────────────────────────────── */}
-      <section className="py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid lg:grid-cols-2 gap-20 items-center">
-            <div>
-              <p className="label mb-4">Warum Skycrowd</p>
-              <h2 className="font-serif font-light text-navy text-4xl md:text-5xl leading-tight mb-4">
-                Mehr als ein Makler –<br /><em>Ihr Deal-Partner</em>
-              </h2>
-              <div className="divider" />
-              <p className="text-stone-500 text-[14px] leading-relaxed mt-4 mb-10 max-w-md">
-                Wir kombinieren eidgenösslich anerkannte Immobilienbewertung mit bankenseitigem Finanzierungswissen. Das macht uns einzigartig im Schweizer Markt.
-              </p>
-              <div className="space-y-7">
-                {[
-                  { t: "Eidg. dipl. Immobilienbewerter", d: "Sanji Satkunam ist eidgenössisch anerkannter Bewerter – höchste Fachkompetenz für präzise Marktwertanalysen." },
-                  { t: "Banking & Finance Expertise", d: "Sayan Satkunam bringt 10+ Jahre Bankenerfahrung: Hypotheken, Finanzierungsstrategien, Marktanalysen." },
-                  { t: "Diskret – persönlich – vor Ort", d: "Kein Callcenter, keine Delegierung. Sie arbeiten direkt mit einem der zwei Gründer zusammen." },
-                  { t: "Off-Market-Zugang", d: "Unser Netzwerk erschliesst Angebote, die nie auf Homegate erscheinen. Exklusiv für unsere Kunden." },
-                ].map(item => (
-                  <div key={item.t} className="flex gap-4">
-                    <div className="w-5 h-5 flex-shrink-0 mt-0.5">
-                      <svg className="w-5 h-5 text-green-DEFAULT" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
-                    </div>
-                    <div>
-                      <h4 className="font-medium text-navy text-[14px] mb-1">{item.t}</h4>
-                      <p className="text-stone-500 text-[13px] leading-relaxed">{item.d}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <Link href="/ueber-uns" className="btn-secondary mt-10">Mehr über uns erfahren</Link>
-            </div>
-
-            {/* Quote + mission */}
-            <div className="relative">
-              <div className="bg-navy p-12 relative overflow-hidden">
-                <div className="absolute top-6 right-6 w-24 h-24 border border-green-DEFAULT/10 rounded-full" />
-                <div className="absolute -bottom-8 -left-8 w-40 h-40 border border-white/5 rounded-full" />
-                <div className="relative">
-                  <svg className="w-10 h-10 text-green-DEFAULT/40 mb-6" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-                  </svg>
-                  <blockquote className="font-serif text-[1.2rem] font-light text-white/90 leading-relaxed italic mb-8">
-                    Unsere Mission ist es, Exzellenz im Immobilienbereich neu zu definieren – mit massgeschneiderten Lösungen, die unsere Kunden befähigen, selbstbewusste und fundierte Entscheidungen zu treffen.
-                  </blockquote>
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-px bg-green-DEFAULT" />
-                    <span className="text-white/40 text-[12px] tracking-wide">Unsere Mission</span>
-                  </div>
+      {/* TESTIMONIALS */}
+      <section className="py-24 lg:py-32 bg-white">
+        <div className="max-w-[1100px] mx-auto px-5 lg:px-10">
+          <Reveal>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-brand mb-5">— Stimmen</p>
+            <h2 className="font-serif font-light text-[clamp(2rem,4vw,3.4rem)] leading-[1.05] mb-16 max-w-2xl">Was Mandanten sagen.</h2>
+          </Reveal>
+          <div className="grid md:grid-cols-3 gap-px bg-line">
+            {TESTIMONIALS.map((t, i) => (
+              <Reveal key={i} delay={i * 80}>
+                <div className="bg-white p-9 h-full">
+                  <p className="font-serif text-2xl font-light leading-snug mb-7">„{t.quote}"</p>
+                  <p className="text-[12px] text-ink-muted">{t.author}</p>
+                  <p className="text-[11px] text-ink-mute2">{t.role}</p>
                 </div>
-              </div>
-              <div className="absolute -bottom-3 -right-3 w-24 h-24 border border-green-DEFAULT/20 -z-10" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── TEAM ──────────────────────────────────────────── */}
-      <section className="py-28 bg-cream">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="text-center max-w-xl mx-auto mb-16">
-            <p className="label mb-4">Unser Team</p>
-            <h2 className="font-serif font-light text-navy text-4xl md:text-5xl">Ihre Experten</h2>
-            <div className="divider mx-auto" />
-            <p className="text-stone-500 text-[14px] leading-relaxed mt-4">Geprägt von Professionalität, Herzlichkeit und gelebter Transparenz.</p>
-          </div>
-          <div className="grid md:grid-cols-2 gap-10 max-w-3xl mx-auto">
-            {TEAM.map(m => (
-              <div key={m.slug} className="bg-white border border-stone-100 p-8 group">
-                <div className="relative w-24 h-24 mb-6 overflow-hidden">
-                  <Image src={m.image} alt={m.name} fill className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
-                </div>
-                <div className="mb-1">
-                  <span className="label text-green-DEFAULT">{m.credentials}</span>
-                </div>
-                <h3 className="font-serif text-2xl font-light text-navy mt-1 mb-0.5">{m.name}</h3>
-                <p className="text-stone-400 text-[12px] mb-4">{m.specialization}</p>
-                <p className="text-stone-500 text-[13px] leading-relaxed mb-5">{m.bio.slice(0, 140)}…</p>
-                <div className="flex flex-col gap-1.5">
-                  {m.focus.slice(0, 3).map(f => (
-                    <div key={f} className="flex items-center gap-2 text-[12px] text-stone-500">
-                      <div className="w-1 h-1 bg-green-DEFAULT rounded-full flex-shrink-0" />
-                      {f}
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-6 pt-5 border-t border-stone-100">
-                  <a href={`tel:${m.phoneRaw}`} className="text-[13px] text-navy font-medium hover:text-green-DEFAULT transition-colors flex items-center gap-2">
-                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
-                    {m.phone}
-                  </a>
-                </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── HYPOTHEK CTA ──────────────────────────────────── */}
-      <section className="py-20 bg-green-DEFAULT">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col md:flex-row items-center gap-10 justify-between">
-          <div>
-            <p className="text-white/70 text-[10px] tracking-[0.22em] uppercase font-medium mb-3">Kostenlos & unverbindlich</p>
-            <h2 className="font-serif font-light text-white text-3xl md:text-4xl">Wie viel können Sie sich leisten?</h2>
-            <p className="text-white/75 text-[14px] mt-2">SARON, Festhypothek, Tragbarkeit & SNB-Stresstest auf einen Blick.</p>
+      {/* FEATURED RATGEBER */}
+      <section className="py-24 lg:py-32 bg-cream">
+        <div className="max-w-[1400px] mx-auto px-5 lg:px-10">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-4">
+            <Reveal>
+              <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-brand mb-4">— Ratgeber</p>
+              <h2 className="font-serif font-light text-[clamp(2rem,4vw,3.4rem)] leading-[1.05]">Wissen, das unter dem Strich Geld wert ist.</h2>
+            </Reveal>
+            <Link href="/ratgeber" className="btn-text">Alle Beiträge <span className="ml-2">→</span></Link>
           </div>
-          <Link href="/hypothekenrechner" className="bg-white text-navy font-medium text-[13px] px-8 py-3.5 hover:bg-cream transition-colors flex-shrink-0">
-            Hypothekenrechner öffnen →
-          </Link>
-        </div>
-      </section>
-
-      {/* ─── RATGEBER ──────────────────────────────────────── */}
-      <section className="py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-            <div>
-              <p className="label mb-4">Ratgeber & Wissen</p>
-              <h2 className="font-serif font-light text-navy text-4xl md:text-5xl">
-                Immobilien-Wissen<br /><em>aus Expertenhand</em>
-              </h2>
-            </div>
-            <Link href="/ratgeber" className="btn-secondary self-start md:self-auto">Alle Artikel lesen</Link>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {featArt.map(a => (
-              <Link key={a.slug} href={`/ratgeber/${a.slug}`} className="group bg-cream border border-stone-100 p-8 card-hover block">
-                <span className="label text-green-DEFAULT">{a.category}</span>
-                <h3 className="font-serif text-[1.2rem] font-light text-navy mt-3 mb-3 leading-snug group-hover:text-green-DEFAULT transition-colors">{a.title}</h3>
-                <p className="text-stone-500 text-[13px] leading-relaxed mb-6">{a.excerpt}</p>
-                <div className="flex items-center justify-between text-[11px] text-stone-400 border-t border-stone-200 pt-4">
-                  <span>{a.readMin} Min. Lesezeit</span>
-                  <span className="text-green-DEFAULT group-hover:translate-x-1 transition-transform inline-block font-medium">Lesen →</span>
-                </div>
-              </Link>
+          <div className="grid md:grid-cols-3 gap-7">
+            {ARTICLES.slice(0, 3).map((a, i) => (
+              <Reveal key={a.slug} delay={i * 80}>
+                <Link href={`/ratgeber/${a.slug}`} className="group block">
+                  <div className="overflow-hidden bg-line aspect-[4/3] mb-5">
+                    <Image src={a.image} alt={a.title} width={800} height={600} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700" />
+                  </div>
+                  <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-brand mb-3">— {a.category}</p>
+                  <h3 className="font-serif text-2xl font-light leading-tight group-hover:text-brand transition-colors mb-3">{a.title}</h3>
+                  <p className="text-[13px] text-ink-muted leading-relaxed line-clamp-2">{a.excerpt}</p>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── PARTNERS ──────────────────────────────────────── */}
-      <section className="py-16 border-y border-stone-100 bg-cream">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <p className="text-center text-[10px] font-medium tracking-[0.22em] uppercase text-stone-400 mb-10">
-            Vertrauenswürdige Partner für Immobilien- & Rechtskompetenz
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-16">
+      {/* FAQ */}
+      <section className="py-24 lg:py-32 bg-white">
+        <div className="max-w-[900px] mx-auto px-5 lg:px-10">
+          <Reveal>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-brand mb-5">— Häufige Fragen</p>
+            <h2 className="font-serif font-light text-[clamp(2rem,4vw,3.4rem)] leading-[1.05] mb-14">Antworten auf Ihre wichtigsten Fragen.</h2>
+          </Reveal>
+          <FAQ items={FAQS} />
+        </div>
+      </section>
+
+      {/* PARTNERS */}
+      <section className="py-20 bg-cream border-t border-line">
+        <div className="max-w-[1400px] mx-auto px-5 lg:px-10">
+          <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-ink-muted text-center mb-10">— Partner & Netzwerk</p>
+          <div className="flex flex-wrap justify-center items-center gap-x-14 gap-y-7 opacity-70">
             {PARTNERS.map(p => (
-              <div key={p.alt} className="opacity-40 hover:opacity-80 transition-opacity duration-300">
-                <Image src={p.src} alt={p.alt} width={140} height={52} className="h-9 w-auto object-contain grayscale" />
-              </div>
+              <div key={p.name} className="text-ink-muted font-serif text-2xl font-light">{p.name}</div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── STANDORTE ─────────────────────────────────────── */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 text-center">
-          <p className="label mb-4">Lokale Expertise</p>
-          <h2 className="font-serif font-light text-navy text-4xl mb-4">Wo wir tätig sind</h2>
-          <div className="divider mx-auto" />
-          <p className="text-stone-500 text-[14px] mt-4 mb-10 max-w-md mx-auto">Regionale Marktexpertise – von Köniz über Bern bis Zürich.</p>
-          <div className="flex flex-wrap justify-center gap-3">
-            {STANDORTE.map(s => (
-              <Link key={s.ort} href={`/standorte/${s.ort}`}
-                className={`px-6 py-3 text-[13px] font-medium border transition-colors duration-200 ${s.priority === 1 ? "border-green-DEFAULT text-green-700 bg-green-50 hover:bg-green-DEFAULT hover:text-white" : "border-stone-200 text-stone-600 hover:border-navy hover:text-navy"}`}>
-                {s.name}
-                {s.priority === 1 && <span className="ml-2 text-[10px] text-green-DEFAULT">★</span>}
+      {/* FINAL CTA */}
+      <section className="py-24 lg:py-32 bg-brand text-white">
+        <div className="max-w-[1100px] mx-auto px-5 lg:px-10 text-center">
+          <Reveal>
+            <h2 className="font-serif font-light text-[clamp(2.2rem,5vw,4.5rem)] leading-[1.05] mb-7">Bereit für das <em className="italic">erste Gespräch</em>?</h2>
+            <p className="text-white/85 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
+              Vertraulich, unverbindlich und auf Augenhöhe. Wir hören zuerst zu — und entscheiden dann gemeinsam, ob es passt.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Link href="/kontakt" className="inline-flex items-center justify-center bg-white text-brand px-8 py-4 text-[13px] font-medium tracking-wide hover:bg-cream transition-colors">
+                Termin vereinbaren
               </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── FINAL CTA ─────────────────────────────────────── */}
-      <section className="py-28 bg-navy relative overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,201,122,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,201,122,0.03)_1px,transparent_1px)] bg-[size:72px_72px]" />
-        <div className="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-green-DEFAULT/25 to-transparent" />
-        <div className="relative max-w-3xl mx-auto px-6 lg:px-10 text-center">
-          <p className="label text-green-DEFAULT mb-6">Jetzt starten</p>
-          <h2 className="font-serif font-light text-white text-4xl md:text-6xl leading-tight mb-8">
-            Ihre Immobilie in<br /><em className="text-green-DEFAULT">besten Händen.</em>
-          </h2>
-          <p className="text-white/55 text-[15px] leading-relaxed mb-10 max-w-md mx-auto">
-            Kostenlose Erstberatung, diskrete Abwicklung und maximaler Erfolg beim Kauf, Verkauf oder der Finanzierung Ihrer Liegenschaft.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/kontakt" className="btn-primary px-10">Kostenlose Beratung anfragen</Link>
-            <Link href={`tel:${CONTACT.phoneRaw}`} className="btn-ghost px-10">{CONTACT.phone}</Link>
-          </div>
+              <a href={`tel:${CONTACT.phone.replace(/[^+0-9]/g, "")}`} className="inline-flex items-center justify-center border border-white/40 text-white px-8 py-4 text-[13px] font-medium tracking-wide hover:bg-white/10 transition-colors">
+                {CONTACT.phone}
+              </a>
+            </div>
+          </Reveal>
         </div>
       </section>
     </>

@@ -1,96 +1,88 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
-import { TEAM, CONTACT } from "@/lib/data"
+import Reveal from "@/components/Reveal"
+import { TEAM, COMPANY, CONTACT } from "@/lib/data"
+import { meta } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Über uns – Sanji & Sayan Satkunam | Skycrowd Immobilien",
-  description: "Lernen Sie das Team von Skycrowd kennen. Sanji Satkunam ist eidg. Immobilienbewerter, Sayan Satkunam Experte für Banking & Finance. 25+ Jahre kombinierte Erfahrung.",
-}
+export const metadata = meta({
+  title: "Über Skycrowd AG — Wer wir sind | Skycrowd",
+  description: "Skycrowd AG — Schweizer Haus für Immobilienvermittlung und Finanzierung mit Sitz in Köniz. Geführt von zwei Brüdern mit Banking- und Immobilien-Hintergrund.",
+  path: "/ueber-uns",
+})
 
-export default function UeberUns() {
+export default function Page() {
   return (
     <>
-      <section className="bg-navy pt-28 pb-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,201,122,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,201,122,0.03)_1px,transparent_1px)] bg-[size:72px_72px]" />
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-10">
-          <p className="label text-green-DEFAULT mb-5">Über uns</p>
-          <h1 className="font-serif font-light text-white text-5xl md:text-6xl max-w-2xl leading-tight">
-            Professionalität,<br />Herzlichkeit &<br /><em className="text-green-DEFAULT">Transparenz.</em>
-          </h1>
-          <p className="text-white/55 mt-6 max-w-md text-[14px] leading-relaxed">Zwei Experten, ein Ziel: Ihr Immobilienerfolg in der Schweiz.</p>
+      <section className="bg-cream pt-24 lg:pt-32 pb-24">
+        <div className="max-w-[1100px] mx-auto px-5 lg:px-10">
+          <Reveal>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-brand mb-5">— Über Skycrowd</p>
+            <h1 className="font-serif font-light text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.97] mb-7 max-w-4xl">Ein <em className="italic">unabhängiges</em> Schweizer Haus für Immobilien und Finanzierung.</h1>
+            <p className="text-ink-muted text-lg max-w-2xl leading-relaxed">Skycrowd AG wurde 2025 in Köniz gegründet. Geführt von zwei Brüdern, Sayan und Sajeevan Satkunam, mit Banking- und Immobilien-Hintergrund.</p>
+          </Reveal>
         </div>
       </section>
 
-      {/* Mission / Vision */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 grid md:grid-cols-2 gap-10">
-          <div className="bg-navy p-10 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 border-b border-l border-green-DEFAULT/10" />
-            <p className="label text-green-DEFAULT mb-4">Mission</p>
-            <h2 className="font-serif text-3xl font-light text-white mb-6">Unsere Mission</h2>
-            <p className="text-white/65 text-[14px] leading-relaxed">Unsere Mission ist es, Exzellenz im Bereich Immobilien- und Finanzdienstleistungen neu zu definieren. Wir bieten massgeschneiderte Lösungen, die unsere Kunden befähigen, selbstbewusste und fundierte Entscheidungen zu treffen – mit Transparenz und Integrität in jeder Phase.</p>
-          </div>
-          <div className="bg-cream border border-stone-100 p-10">
-            <p className="label mb-4">Vision</p>
-            <h2 className="font-serif text-3xl font-light text-navy mb-6">Unsere Vision</h2>
-            <p className="text-stone-500 text-[14px] leading-relaxed">Den Massstab für Exzellenz im Schweizer Immobilienmarkt zu setzen. Wir streben danach, der vertrauenswürdige Name zu sein, an den sich Privatpersonen und Unternehmen wenden – für Kauf, Verkauf und Finanzierung ihrer wichtigsten Vermögenswerte.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Team */}
-      <section className="py-24 bg-cream">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="text-center mb-16">
-            <p className="label mb-4">Unser Team</p>
-            <h2 className="font-serif font-light text-navy text-4xl md:text-5xl">Ihre Experten</h2>
-            <div className="w-9 h-px bg-green-DEFAULT mx-auto mt-4" />
-          </div>
-          <div className="space-y-20">
-            {TEAM.map((m, i) => (
-              <div key={m.slug} className={`grid md:grid-cols-2 gap-14 items-center ${i % 2 === 1 ? "md:[&>div:first-child]:order-2" : ""}`}>
-                <div className={i % 2 === 1 ? "md:order-2" : ""}>
-                  <div className="relative aspect-[4/5] max-w-sm mx-auto overflow-hidden bg-stone-100">
-                    <Image src={m.image} alt={m.name} fill className="object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-navy/70 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-6">
-                      <p className="font-serif text-2xl text-white font-light">{m.name}</p>
-                      <p className="text-green-DEFAULT text-[12px] font-medium mt-1">{m.role}</p>
-                    </div>
-                  </div>
-                </div>
-                <div className={i % 2 === 1 ? "md:order-1" : ""}>
-                  <p className="label text-green-DEFAULT mb-2">{m.credentials}</p>
-                  <h3 className="font-serif text-3xl font-light text-navy mb-1">{m.name}</h3>
-                  <p className="text-stone-400 text-[13px] mb-8">{m.specialization} · {m.yearsExp}+ Jahre Erfahrung</p>
-                  <p className="text-stone-600 text-[14px] leading-relaxed mb-8">{m.bio}</p>
-                  <div className="mb-8">
-                    <h4 className="text-[11px] font-medium text-navy uppercase tracking-[0.15em] mb-4">Schwerpunkte</h4>
-                    <ul className="space-y-2">
-                      {m.focus.map(f => (
-                        <li key={f} className="flex items-center gap-3 text-[13px] text-stone-600">
-                          <div className="w-1.5 h-1.5 bg-green-DEFAULT rounded-full flex-shrink-0" />{f}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="flex flex-wrap gap-3">
-                    <a href={`tel:${m.phoneRaw}`} className="btn-secondary">{m.phone}</a>
-                    <a href={`mailto:${m.email}`} className="btn-secondary">{m.email}</a>
-                  </div>
-                </div>
+      <section className="py-24 lg:py-32 bg-white">
+        <div className="max-w-[1100px] mx-auto px-5 lg:px-10">
+          <Reveal>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-brand mb-5">— Werte</p>
+            <h2 className="font-serif font-light text-[clamp(2rem,4vw,3.4rem)] leading-[1.05] mb-16 max-w-3xl">Was uns leitet.</h2>
+          </Reveal>
+          <div className="grid md:grid-cols-3 gap-px bg-line">
+            {[
+              { t: "Substanz statt Volumen", d: "Wenige Mandate, persönlich geführt. Keine Massenproduktion, keine Rabattschlachten — sondern Qualität, die unter dem Strich überzeugt." },
+              { t: "Diskretion als Grundhaltung", d: "Was Sie uns anvertrauen, bleibt vertraulich. Off-Market ist kein Marketing-Begriff bei uns, sondern täglich praktizierte Realität." },
+              { t: "Banking-Disziplin", d: "Wir kalkulieren konservativ, dokumentieren sauber und kommunizieren präzise. Kein Schönreden, keine geschönten Wunschpreise." },
+            ].map(c => (
+              <div key={c.t} className="bg-white p-7 lg:p-9 h-full">
+                <h3 className="font-serif text-2xl font-light mb-4">{c.t}</h3>
+                <p className="text-[13px] text-ink-muted leading-relaxed">{c.d}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 bg-navy text-center">
-        <div className="max-w-xl mx-auto px-6">
-          <h2 className="font-serif text-4xl font-light text-white mb-4">Lernen Sie uns persönlich kennen</h2>
-          <p className="text-white/55 text-[14px] mb-8">Kostenloses Erstgespräch – unverbindlich, persönlich, vertraulich.</p>
-          <Link href="/kontakt" className="btn-primary">Gespräch anfragen</Link>
+      <section className="py-24 lg:py-32 bg-cream">
+        <div className="max-w-[1100px] mx-auto px-5 lg:px-10">
+          <Reveal>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-brand mb-5">— Verwaltungsrat</p>
+            <h2 className="font-serif font-light text-[clamp(2rem,4vw,3.4rem)] leading-[1.05] mb-16 max-w-3xl">Wer Skycrowd führt.</h2>
+          </Reveal>
+          <div className="grid md:grid-cols-2 gap-7">
+            {TEAM.map((m, i) => (
+              <Reveal key={m.slug} delay={i * 100}>
+                <Link href={`/team/${m.slug}`} className="block bg-white border border-line p-7 lg:p-9 hover:border-brand transition-colors group">
+                  <div className="flex gap-5 items-start">
+                    <Image src={m.image} alt={m.name} width={120} height={120} className="rounded-full bg-line flex-shrink-0" />
+                    <div>
+                      <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-brand mb-2">— {m.role}</p>
+                      <h3 className="font-serif text-2xl font-light mb-2 group-hover:text-brand transition-colors">{m.name}</h3>
+                      <p className="text-[12px] text-ink-mute2 mb-4">{m.title}</p>
+                      <p className="text-[13px] text-ink-muted leading-relaxed line-clamp-3">{m.bio}</p>
+                    </div>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 bg-white border-t border-line">
+        <div className="max-w-[1100px] mx-auto px-5 lg:px-10">
+          <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-brand mb-5">— Unternehmen</p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 text-[13px]">
+            <div><p className="text-ink-mute2 mb-2">Rechtsform</p><p className="text-ink">{COMPANY.rechtsform}</p></div>
+            <div><p className="text-ink-mute2 mb-2">Sitz</p><p className="text-ink">{COMPANY.rechtssitz}</p></div>
+            <div><p className="text-ink-mute2 mb-2">UID</p><p className="text-ink font-mono text-[12px]">{COMPANY.uid}</p></div>
+            <div><p className="text-ink-mute2 mb-2">HR-Nummer</p><p className="text-ink font-mono text-[12px]">{COMPANY.hr}</p></div>
+            <div><p className="text-ink-mute2 mb-2">Eingetragen</p><p className="text-ink">{COMPANY.hrSeit}</p></div>
+            <div><p className="text-ink-mute2 mb-2">Aktienkapital</p><p className="text-ink">{COMPANY.kapital}</p></div>
+            <div><p className="text-ink-mute2 mb-2">Adresse</p><p className="text-ink">{CONTACT.full}</p></div>
+            <div><p className="text-ink-mute2 mb-2">Kontakt</p><p className="text-ink">{CONTACT.email}</p></div>
+          </div>
         </div>
       </section>
     </>

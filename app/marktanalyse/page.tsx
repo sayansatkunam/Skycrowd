@@ -1,51 +1,43 @@
-import type { Metadata } from "next"
 import Link from "next/link"
-export const metadata: Metadata = {
-  title: "Immobilienmarkt Schweiz 2026 – Analyse, Preise & Prognosen | Skycrowd",
-  description: "Aktuelle Marktdaten, Preisentwicklung und Experteneinschätzungen für den Schweizer Immobilienmarkt 2026. Fokus: Bern, Köniz, Zürich, Zug.",
-}
-export default function Marktanalyse() {
+import Reveal from "@/components/Reveal"
+import { STANDORTE } from "@/lib/data"
+import { meta } from "@/lib/seo"
+
+export const metadata = meta({
+  title: "Marktanalyse Schweiz — Aktuelle Immobilienpreise | Skycrowd AG",
+  description: "Aktuelle Immobilienpreise und Marktanalysen für Bern, Köniz, Liebefeld und weitere Regionen. Datenbasiert, fundiert, regional.",
+  path: "/marktanalyse",
+})
+
+export default function Page() {
   return (
     <>
-      <section className="bg-navy pt-28 pb-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,201,122,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,201,122,0.03)_1px,transparent_1px)] bg-[size:72px_72px]" />
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-10">
-          <p className="label text-green-DEFAULT mb-5">Marktanalyse</p>
-          <h1 className="font-serif font-light text-white text-5xl md:text-6xl">Schweizer Immobilienmarkt<br /><em className="text-green-DEFAULT">2026</em></h1>
+      <section className="bg-cream pt-24 lg:pt-32 pb-12">
+        <div className="max-w-[1400px] mx-auto px-5 lg:px-10">
+          <Reveal>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-brand mb-5">— Marktanalyse</p>
+            <h1 className="font-serif font-light text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.97] mb-7 max-w-4xl">Preise, die <em className="italic">aktuell</em> sind.</h1>
+            <p className="text-ink-muted text-lg max-w-2xl leading-relaxed">Aktuelle Marktpreise nach Region. Kein Bauchgefühl — datenbasiert aufbereitet.</p>
+          </Reveal>
         </div>
       </section>
+
       <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid md:grid-cols-3 gap-6 mb-20">
-            {[
-              { v: "38 %", l: "Eigentümerquote CH", s: "Tiefste in Europa – hohe Kaufnachfrage" },
-              { v: "~CHF 80 Mrd.", l: "Transaktionsvolumen/Jahr", s: "Stabile, wachsende Marktgrösse" },
-              { v: "CHF 1.1 Bio.", l: "Ausstehende Hypotheken", s: "Solides, reguliertes Wachstum" },
-            ].map(s => (
-              <div key={s.l} className="bg-navy p-8 text-center">
-                <p className="font-serif text-4xl font-light text-green-DEFAULT mb-3">{s.v}</p>
-                <p className="text-white font-medium text-[14px] mb-1">{s.l}</p>
-                <p className="text-white/40 text-[12px]">{s.s}</p>
-              </div>
+        <div className="max-w-[1400px] mx-auto px-5 lg:px-10">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-line">
+            {STANDORTE.map(s => (
+              <Link key={s.slug} href={`/standorte/${s.slug}`} className="bg-white p-7 lg:p-9 hover:bg-cream transition-colors h-full block group">
+                <h3 className="font-serif text-2xl font-light mb-2 group-hover:text-brand transition-colors">{s.name}</h3>
+                <p className="text-[11px] text-ink-mute2 mb-5">{s.kanton}</p>
+                <div className="space-y-2 text-[12px] text-ink-muted mb-5">
+                  <div className="flex justify-between"><span>EFH</span><span className="text-ink">{s.markt.efh}</span></div>
+                  <div className="flex justify-between"><span>Wohnung</span><span className="text-ink">{s.markt.whg}</span></div>
+                  <div className="flex justify-between"><span>MFH</span><span className="text-ink">{s.markt.mfh}</span></div>
+                </div>
+                <span className="text-[11px] text-brand font-medium">Region öffnen →</span>
+              </Link>
             ))}
           </div>
-          <div className="max-w-3xl">
-            <p className="label mb-4">Überblick 2026</p>
-            <h2 className="font-serif font-light text-navy text-4xl mb-5">Stabil & resilient</h2>
-            <div className="divider" />
-            <div className="prose-article mt-6">
-              <p>Der Schweizer Immobilienmarkt hat sich trotz des globalen Zinsanstiegs 2022/23 als ausserordentlich resilient erwiesen. Nach einer leichten Preiskorrektur in 2024 zeigt der Markt 2025/26 wieder Stabilisierung und moderate Erholung.</p>
-              <p>Die SNB-Zinssenkungen 2025 haben die Nachfrage nach Wohneigentum belebt. SARON-Hypotheken sind aktuell deutlich unter der Tragbarkeitsgrenze von 5%, was den Einstieg erleichtert. Mehrfamilienhäuser bleiben begehrte Renditeobjekte mit stabilen Erträgen.</p>
-              <p>Regionale Unterschiede sind stark: Köniz und Liebefeld profitieren von anhaltend hoher Nachfrage bei limitiertem Neubauangebot. Zürich und Zug bleiben Hochpreismärkte mit internationaler Nachfrage.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="py-20 bg-navy text-center">
-        <div className="max-w-xl mx-auto px-6">
-          <h2 className="font-serif text-4xl font-light text-white mb-4">Lokale Markteinschätzung anfragen</h2>
-          <p className="text-white/55 text-[14px] mb-8">Individuelle Analyse für Ihre Region und Liegenschaft.</p>
-          <Link href="/kontakt" className="btn-primary">Jetzt anfragen</Link>
         </div>
       </section>
     </>

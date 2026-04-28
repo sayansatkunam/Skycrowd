@@ -1,35 +1,34 @@
-import type { Metadata } from "next"
-import Link from "next/link"
+import Reveal from "@/components/Reveal"
+import PropertyCard from "@/components/PropertyCard"
 import { PROPERTIES } from "@/lib/data"
-import PropCard from "@/components/PropCard"
+import { meta } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Projekte – Erfolgreich vermittelte Immobilien Schweiz | Skycrowd",
-  description: "7+ erfolgreich vermittelte Liegenschaften: Mehrfamilienhäuser, Wohnungen und Wohn-/Geschäftshäuser in Bern, Solothurn und der ganzen Schweiz.",
-}
-export default function Projekte() {
+export const metadata = meta({
+  title: "Referenzen & Projekte — Vermittelte Immobilien | Skycrowd AG",
+  description: "Auswahl unserer erfolgreich vermittelten Liegenschaften. Mehrfamilienhäuser, Wohn- und Geschäftshäuser, Eigentumswohnungen.",
+  path: "/projekte",
+})
+
+export default function Page() {
   return (
     <>
-      <section className="bg-navy pt-28 pb-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,201,122,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,201,122,0.03)_1px,transparent_1px)] bg-[size:72px_72px]" />
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-10">
-          <p className="label text-green-DEFAULT mb-5">Referenzen</p>
-          <h1 className="font-serif font-light text-white text-5xl md:text-6xl leading-tight">Erfolgreich <em className="text-green-DEFAULT">vermittelt</em></h1>
-          <p className="text-white/55 mt-5 max-w-lg text-[14px] leading-relaxed">Eine Auswahl unserer erfolgreich verkauften Immobilien – Qualität, Präzision und Kundenzufriedenheit als Massstab.</p>
+      <section className="bg-cream pt-24 lg:pt-32 pb-12">
+        <div className="max-w-[1400px] mx-auto px-5 lg:px-10">
+          <Reveal>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-brand mb-5">— Referenzen</p>
+            <h1 className="font-serif font-light text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.97] mb-7 max-w-4xl">Vermittelt. Verkauft. <em className="italic">Vertraut.</em></h1>
+            <p className="text-ink-muted text-lg max-w-2xl leading-relaxed">Eine Auswahl unserer Referenzen aus den letzten Jahren. Jedes Mandat wurde mit derselben Sorgfalt geführt.</p>
+          </Reveal>
         </div>
       </section>
-      <section className="py-24 bg-cream">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {PROPERTIES.map(p => <PropCard key={p.id} p={p} />)}
-          </div>
-        </div>
-      </section>
-      <section className="py-20 bg-navy text-center">
-        <div className="max-w-xl mx-auto px-6">
-          <h2 className="font-serif text-4xl font-light text-white mb-4">Ihre Immobilie als Nächstes?</h2>
-          <p className="text-white/55 text-[14px] mb-8">Vertrauen Sie auf unsere Erfahrung. Kostenlose Erstberatung anfragen.</p>
-          <Link href="/kontakt" className="btn-primary">Jetzt anfragen</Link>
+
+      <section className="pb-24 lg:pb-32 bg-cream">
+        <div className="max-w-[1400px] mx-auto px-5 lg:px-10 grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {PROPERTIES.map((p, i) => (
+            <Reveal key={p.id} delay={i * 60}>
+              <PropertyCard p={p} />
+            </Reveal>
+          ))}
         </div>
       </section>
     </>

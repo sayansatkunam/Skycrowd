@@ -4,14 +4,35 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        green: { DEFAULT: '#00C97A', 50: '#E6FBF3', 100: '#C2F5E0', 600: '#00A865', 700: '#007A4A' },
-        navy: { DEFAULT: '#0C1B2E', light: '#152640', muted: '#2A3F58' },
-        cream: { DEFAULT: '#F9F8F5', dark: '#F2F0EA' },
-        stone: { DEFAULT: '#8C8880', light: '#B8B5B0' },
+        brand: {
+          DEFAULT: '#0F4D3C',
+          50: '#F0F7F4',
+          100: '#D9EBE2',
+          200: '#A8D1BD',
+          300: '#74B294',
+          400: '#3F8E69',
+          500: '#1F6F50',
+          600: '#0F4D3C',
+          700: '#0B3D2F',
+          800: '#082C22',
+          900: '#051B14',
+        },
+        ink: { DEFAULT: '#0E1414', soft: '#2A2F2F', muted: '#5A6262', mute2: '#8A9090' },
+        cream: { DEFAULT: '#FAFAF7', warm: '#F5F4EE', soft: '#F0EFE8' },
+        line: { DEFAULT: '#E8E6DE', soft: '#F0EFE8', dark: '#D5D3CB' },
       },
       fontFamily: {
-        serif: ['Cormorant Garamond','Georgia','serif'],
-        sans: ['DM Sans','sans-serif'],
+        serif: ["'Cormorant Garamond'", 'Georgia', 'serif'],
+        sans: ["'Inter'", 'system-ui', 'sans-serif'],
+        mono: ["'JetBrains Mono'", 'monospace'],
+      },
+      animation: {
+        'fade-up': 'fu .8s cubic-bezier(.16,1,.3,1) forwards',
+        'fade-in': 'fi .6s ease forwards',
+      },
+      keyframes: {
+        fu: { '0%': { opacity: '0', transform: 'translateY(28px)' }, '100%': { opacity: '1', transform: 'none' } },
+        fi: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
       },
     },
   },

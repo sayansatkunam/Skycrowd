@@ -1,65 +1,84 @@
-import type { Metadata } from "next"
 import Link from "next/link"
-export const metadata: Metadata = { title: "Immobilienfinanzierung Schweiz – SARON, Festhypothek & Beratung | Skycrowd", description: "Individuelle Hypothekarlösungen für Ihre Immobilie in der Schweiz. SARON, Festhypothek, Tragbarkeit – persönliche Beratung von Banking & Finance Experten." }
+import Image from "next/image"
+import Reveal from "@/components/Reveal"
+import FAQ from "@/components/FAQ"
+import { meta, faqSchema } from "@/lib/seo"
+
+export const metadata = meta({
+  title: "Hypothek & Finanzierung Schweiz — Unabhängige Beratung | Skycrowd",
+  description: "Unabhängige Finanzierungsberatung. SARON, Festhypothek, Tranchenstrategie. Über 25 Bankenpartner — die optimale Konditionsstruktur für Sie.",
+  path: "/finanzierung",
+})
+
+const FAQS = [
+  { q: "SARON oder Festhypothek?", a: "SARON-Hypotheken sind aktuell günstiger, schwanken aber mit dem Marktzins. Festhypotheken bieten Planungs­sicherheit. Die optimale Wahl hängt von Risikoprofil, Reserven und Zinserwartung ab — wir analysieren das gemeinsam." },
+  { q: "Wie viel Eigenkapital benötige ich?", a: "Mindestens 20 % des Kaufpreises, davon mindestens 10 % aus harten Eigenmitteln (Bargeld, Wertschriften, Säule 3a). Pensionskassengelder bis maximal 10 % können ergänzend eingesetzt werden." },
+  { q: "Was bedeutet Tragbarkeit?", a: "Banken kalkulieren mit einem theoretischen Zinssatz von ~5 % plus 1 % Unterhalt und Amortisation. Diese Wohnkosten dürfen maximal ein Drittel des Bruttoeinkommens betragen." },
+  { q: "Wie viele Banken vergleichen Sie?", a: "Wir arbeiten mit über 25 Bankenpartnern und Versicherungen — Kantonalbanken, UBS, Raiffeisen, Migros Bank, Vaudoise, Helvetia und spezialisierte Hypothekarbanken. So finden wir die beste Kondition für Ihre Situation." },
+  { q: "Was kostet die Finanzierungsberatung?", a: "Erstgespräch und Strukturanalyse sind kostenlos. Konditionen für ein Mandat besprechen wir transparent — Vergütungsmodell wird vor Beauftragung schriftlich festgehalten." },
+]
+
 export default function Page() {
   return (
     <>
-      <section className="bg-navy pt-28 pb-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,201,122,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,201,122,0.03)_1px,transparent_1px)] bg-[size:72px_72px]" />
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-10">
-          <h1 className="font-serif font-light text-white text-5xl md:text-6xl" dangerouslySetInnerHTML={{ __html: "Finanzierung & <em class='text-green-DEFAULT'>Hypothek</em>" }} />
-          <p className="text-white/55 mt-5 max-w-lg text-[14px] leading-relaxed">Mit über 10 Jahren Bankenerfahrung strukturieren wir Ihre Immobilienfinanzierung optimal – SARON, Festhypothek oder Kombination, angepasst an Ihre Situation.</p>
-          <div className="mt-8 flex gap-3">
-            <Link href="/kontakt" className="btn-primary">Kostenlose Beratung</Link>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(FAQS)) }} />
+
+      <section className="relative bg-ink text-white pt-24 lg:pt-36 pb-24 lg:pb-32 overflow-hidden">
+        <div className="absolute inset-0">
+          <Image src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=2400&q=80&auto=format&fit=crop" alt="" fill className="object-cover opacity-25" sizes="100vw" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink to-ink/40" />
+        </div>
+        <div className="relative max-w-[1400px] mx-auto px-5 lg:px-10">
+          <Reveal>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-cream/70 mb-6">— Leistung 03 / Finanzieren</p>
+            <h1 className="font-serif font-light text-[clamp(2.4rem,5.5vw,5rem)] leading-[0.97] max-w-4xl">Finanzierung mit <em className="italic">Banking-DNA</em>.</h1>
+            <p className="mt-7 text-cream/85 text-lg lg:text-xl max-w-2xl leading-relaxed font-light">Über 25 Bankenpartner. Hypothekarstrategie aus erster Hand — von SARON über Tranchenmix bis Pensionskassen-Optimierung. Banker für Banker, nicht Vertrieb.</p>
+            <div className="mt-10"><Link href="/hypothekenrechner" className="inline-flex items-center bg-white text-ink px-7 py-4 text-[13px] font-medium hover:bg-cream transition-colors">Tragbarkeit selbst rechnen <span className="ml-2">→</span></Link></div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="py-24 lg:py-32 bg-white">
+        <div className="max-w-[1400px] mx-auto px-5 lg:px-10">
+          <Reveal>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-brand mb-5">— Strategiefelder</p>
+            <h2 className="font-serif font-light text-[clamp(2rem,4vw,3.4rem)] leading-[1.05] mb-16 max-w-3xl">Was wir für Sie übernehmen.</h2>
+          </Reveal>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-line">
+            {[
+              { t: "Hypothekarstruktur", d: "Optimaler Mix aus SARON und Festhypothek mit gestaffelten Laufzeiten. Diversifikation des Zinsrisikos." },
+              { t: "Bankenvergleich", d: "Konditionsanalyse über 25+ Anbieter. Transparente Übersicht der besten Offerten — Sie entscheiden." },
+              { t: "Tragbarkeitsplanung", d: "Detaillierte Tragbarkeits- und Stresstest-Analyse. Was passiert bei Zinsanstieg auf 4 %, 5 %, 6 %?" },
+              { t: "Pensionskassen-Optimierung", d: "WEF-Bezug, Verpfändung oder Kombination — was steuerlich und langfristig sinnvoll ist." },
+              { t: "Verlängerung & Refinanzierung", d: "Frühzeitige Strategie für bestehende Hypotheken. Verlängerung 12–24 Monate vor Ablauf prüfen." },
+              { t: "Investorenfinanzierung", d: "Renditeobjekte, Mehrfamilienhäuser, gewerbliche Liegenschaften. Spezialfinanzierungen mit Tilgungsplan." },
+            ].map(c => (
+              <div key={c.t} className="bg-white p-7 lg:p-9 h-full">
+                <h3 className="font-serif text-2xl font-light mb-4">{c.t}</h3>
+                <p className="text-[13px] text-ink-muted leading-relaxed">{c.d}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
-      <section className="py-24 bg-cream">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="max-w-xl mb-14">
-            <p className="label mb-4">Unser Prozess</p>
-            <h2 className="font-serif font-light text-navy text-4xl">In 6 Schritten zum Erfolg</h2>
-            <div className="divider" />
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-              <div key="01" className="border border-stone-100 bg-white p-8">
-                <p className="font-serif text-5xl font-light text-stone-100 mb-4">01</p>
-                <h3 className="font-medium text-navy mb-2 text-[15px]">Finanzierungsanalyse</h3>
-                <p className="text-stone-500 text-[13px] leading-relaxed">Eigenkapital, Einkommen, Tragbarkeit – wir analysieren Ihre Ausgangslage präzise.</p>
-              </div>
-              <div key="02" className="border border-stone-100 bg-white p-8">
-                <p className="font-serif text-5xl font-light text-stone-100 mb-4">02</p>
-                <h3 className="font-medium text-navy mb-2 text-[15px]">Produktauswahl</h3>
-                <p className="text-stone-500 text-[13px] leading-relaxed">SARON oder Festhypothek? Wir erklären die Unterschiede und empfehlen die optimale Strategie.</p>
-              </div>
-              <div key="03" className="border border-stone-100 bg-white p-8">
-                <p className="font-serif text-5xl font-light text-stone-100 mb-4">03</p>
-                <h3 className="font-medium text-navy mb-2 text-[15px]">Bankvergleich</h3>
-                <p className="text-stone-500 text-[13px] leading-relaxed">Wir kennen die Konditionen der wichtigsten Schweizer Hypothekargeber und handeln für Sie.</p>
-              </div>
-              <div key="04" className="border border-stone-100 bg-white p-8">
-                <p className="font-serif text-5xl font-light text-stone-100 mb-4">04</p>
-                <h3 className="font-medium text-navy mb-2 text-[15px]">Amortisationsplanung</h3>
-                <p className="text-stone-500 text-[13px] leading-relaxed">Direkte vs. indirekte Amortisation – wir optimieren Ihre Steuer- und Liquiditätssituation.</p>
-              </div>
-              <div key="05" className="border border-stone-100 bg-white p-8">
-                <p className="font-serif text-5xl font-light text-stone-100 mb-4">05</p>
-                <h3 className="font-medium text-navy mb-2 text-[15px]">3. Säule & Pensionskasse</h3>
-                <p className="text-stone-500 text-[13px] leading-relaxed">Integration von WEF-Bezügen und 3. Säule in die Gesamtfinanzierung.</p>
-              </div>
-              <div key="06" className="border border-stone-100 bg-white p-8">
-                <p className="font-serif text-5xl font-light text-stone-100 mb-4">06</p>
-                <h3 className="font-medium text-navy mb-2 text-[15px]">Umsetzung & Begleitung</h3>
-                <p className="text-stone-500 text-[13px] leading-relaxed">Von der ersten Anfrage bis zur Hypothekarzusage – wir begleiten Sie persönlich.</p>
-              </div>
-          </div>
+
+      <section className="py-24 lg:py-32 bg-cream">
+        <div className="max-w-[900px] mx-auto px-5 lg:px-10">
+          <Reveal>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-brand mb-5">— Häufige Fragen</p>
+            <h2 className="font-serif font-light text-[clamp(2rem,4vw,3.4rem)] leading-[1.05] mb-14">Antworten zur Finanzierung.</h2>
+          </Reveal>
+          <FAQ items={FAQS} />
         </div>
       </section>
-      <section className="py-20 bg-navy text-center">
-        <div className="max-w-xl mx-auto px-6">
-          <h2 className="font-serif text-4xl font-light text-white mb-4">Jetzt loslegen</h2>
-          <p className="text-white/55 text-[14px] mb-8">Kostenloses Erstgespräch – unverbindlich und vertraulich.</p>
-          <Link href="/kontakt" className="btn-primary">Anfrage stellen</Link>
+
+      <section className="py-24 lg:py-32 bg-brand text-white">
+        <div className="max-w-[900px] mx-auto px-5 lg:px-10 text-center">
+          <Reveal>
+            <h2 className="font-serif font-light text-[clamp(2rem,4.5vw,4rem)] leading-[1.05] mb-7">Bereit für eine ehrliche <em className="italic">Zweitmeinung</em>?</h2>
+            <p className="text-white/85 text-lg mb-10 max-w-xl mx-auto leading-relaxed">Wir analysieren Ihre aktuelle Hypothek und zeigen Ihnen, was möglich wäre. Ohne Druck, ohne Verpflichtung.</p>
+            <Link href="/kontakt" className="inline-flex items-center bg-white text-brand px-8 py-4 text-[13px] font-medium hover:bg-cream transition-colors">Termin vereinbaren</Link>
+          </Reveal>
         </div>
       </section>
     </>

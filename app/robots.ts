@@ -1,4 +1,9 @@
 import type { MetadataRoute } from "next"
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://skycrowd.ch"
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/", disallow: ["/api/"] }, sitemap: "https://skycrowd.ch/sitemap.xml" }
+  return {
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/_next/"] }],
+    sitemap: `${SITE}/sitemap.xml`,
+    host: SITE,
+  }
 }

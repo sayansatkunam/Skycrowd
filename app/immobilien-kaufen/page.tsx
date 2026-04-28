@@ -1,65 +1,66 @@
-import type { Metadata } from "next"
 import Link from "next/link"
-export const metadata: Metadata = { title: "Immobilien kaufen & ankaufen Schweiz | Skycrowd Immobilien", description: "Eigenheim oder Renditeobjekt in der Schweiz kaufen – mit Off-Market-Zugang, Marktanalyse und persönlicher Begleitung. Suchauftrag erteilen." }
+import Image from "next/image"
+import Reveal from "@/components/Reveal"
+import FAQ from "@/components/FAQ"
+import { meta, faqSchema } from "@/lib/seo"
+
+export const metadata = meta({
+  title: "Immobilie kaufen Schweiz — Off-Market-Zugang | Skycrowd AG",
+  description: "Kaufen Sie Ihre Wunschimmobilie mit Skycrowd. Zugang zu Objekten, die nicht öffentlich inseriert sind. Persönliche Begleitung, ehrliche Beratung.",
+  path: "/immobilien-kaufen",
+})
+
+const FAQS = [
+  { q: "Was ist der Vorteil eines Käufer-Mandats?", a: "Statt selbst auf Plattformen zu suchen, formulieren wir Ihre Suchkriterien präzise und gleichen unser Off-Market-Netzwerk und aktive Inserate ab. Sie sparen Wochen Recherche und erhalten frühzeitig Zugang zu noch nicht inserierten Objekten." },
+  { q: "Welche Regionen deckt Skycrowd ab?", a: "Schwerpunkt ist der Grossraum Bern (Köniz, Liebefeld, Bern, Belp). Bei Mehrfamilienhäusern und Premium-Objekten sind wir schweizweit tätig — mit Spezialisten-Netzwerk in Zürich, Zug und der Westschweiz." },
+  { q: "Wann lohnt sich Off-Market für Käufer?", a: "Wenn Sie ungestört, in Ruhe und ohne Bieterwettbewerb kaufen wollen. Off-Market-Objekte werden gezielt einem kleinen Käuferkreis angeboten — ohne Plattformhektik." },
+  { q: "Begleitet Skycrowd auch die Finanzierung?", a: "Ja. Auf Wunsch verbinden wir den Kauf mit einer unabhängigen Finanzierungsstrategie über unser Bankenpartnernetz — alles aus einer Hand." },
+]
+
 export default function Page() {
   return (
     <>
-      <section className="bg-navy pt-28 pb-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,201,122,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,201,122,0.03)_1px,transparent_1px)] bg-[size:72px_72px]" />
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-10">
-          <h1 className="font-serif font-light text-white text-5xl md:text-6xl" dangerouslySetInnerHTML={{ __html: "Immobilien <em class='text-green-DEFAULT'>kaufen</em>" }} />
-          <p className="text-white/55 mt-5 max-w-lg text-[14px] leading-relaxed">Wir erschliessen für Sie On-Market- und Off-Market-Angebote. Ob Eigenheim, Mehrfamilienhaus oder Renditeobjekt – wir finden die passende Liegenschaft.</p>
-          <div className="mt-8 flex gap-3">
-            <Link href="/kontakt" className="btn-primary">Kostenlose Beratung</Link>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(FAQS)) }} />
+
+      <section className="relative bg-ink text-white pt-24 lg:pt-36 pb-24 lg:pb-32 overflow-hidden">
+        <div className="absolute inset-0">
+          <Image src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=2400&q=80&auto=format&fit=crop" alt="" fill className="object-cover opacity-30" sizes="100vw" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink to-ink/40" />
+        </div>
+        <div className="relative max-w-[1400px] mx-auto px-5 lg:px-10">
+          <Reveal>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-cream/70 mb-6">— Leistung 02 / Kaufen</p>
+            <h1 className="font-serif font-light text-[clamp(2.4rem,5.5vw,5rem)] leading-[0.97] max-w-4xl">Ihre Immobilie. <em className="italic">Bevor</em> sie inseriert wird.</h1>
+            <p className="mt-7 text-cream/85 text-lg lg:text-xl max-w-2xl leading-relaxed font-light">Mit einem Käufer-Mandat erhalten Sie früh Zugang zu Objekten ausserhalb der Plattformen — vom Erstwohnsitz bis zur Renditeliegenschaft.</p>
+            <div className="mt-10"><Link href="/kontakt" className="inline-flex items-center bg-white text-ink px-7 py-4 text-[13px] font-medium hover:bg-cream transition-colors">Käufer-Mandat anfragen <span className="ml-2">→</span></Link></div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="py-24 lg:py-32 bg-white">
+        <div className="max-w-[1100px] mx-auto px-5 lg:px-10">
+          <div className="grid md:grid-cols-3 gap-px bg-line">
+            {[
+              { t: "Off-Market-Zugang", d: "Wir kennen Eigentümer und Family Offices, die diskret verkaufen wollen — Plattformen sehen diese Objekte nie." },
+              { t: "Suchprofil-Matching", d: "Sie definieren Lage, Budget, Typ und Must-Haves. Wir gleichen täglich automatisiert und manuell ab." },
+              { t: "Verhandlung mit Augenmass", d: "Wir verhandeln nüchtern und im Sinn der Substanz — ohne Showdown, ohne Drama." },
+            ].map(c => (
+              <div key={c.t} className="bg-white p-9">
+                <h3 className="font-serif text-2xl font-light mb-4">{c.t}</h3>
+                <p className="text-[13px] text-ink-muted leading-relaxed">{c.d}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
-      <section className="py-24 bg-cream">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="max-w-xl mb-14">
-            <p className="label mb-4">Unser Prozess</p>
-            <h2 className="font-serif font-light text-navy text-4xl">In 6 Schritten zum Erfolg</h2>
-            <div className="divider" />
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-              <div key="01" className="border border-stone-100 bg-white p-8">
-                <p className="font-serif text-5xl font-light text-stone-100 mb-4">01</p>
-                <h3 className="font-medium text-navy mb-2 text-[15px]">Bedarfsanalyse</h3>
-                <p className="text-stone-500 text-[13px] leading-relaxed">Wir definieren gemeinsam Ihre Wünsche, Zielregion, Budget und Renditeerwartungen.</p>
-              </div>
-              <div key="02" className="border border-stone-100 bg-white p-8">
-                <p className="font-serif text-5xl font-light text-stone-100 mb-4">02</p>
-                <h3 className="font-medium text-navy mb-2 text-[15px]">Aktive Suche</h3>
-                <p className="text-stone-500 text-[13px] leading-relaxed">On-Market via Portale und Off-Market über unser exklusives Netzwerk – wir suchen für Sie.</p>
-              </div>
-              <div key="03" className="border border-stone-100 bg-white p-8">
-                <p className="font-serif text-5xl font-light text-stone-100 mb-4">03</p>
-                <h3 className="font-medium text-navy mb-2 text-[15px]">Marktwertanalyse</h3>
-                <p className="text-stone-500 text-[13px] leading-relaxed">Vor jedem Kauf prüfen wir den Marktwert – damit Sie keinen überhöhten Preis zahlen.</p>
-              </div>
-              <div key="04" className="border border-stone-100 bg-white p-8">
-                <p className="font-serif text-5xl font-light text-stone-100 mb-4">04</p>
-                <h3 className="font-medium text-navy mb-2 text-[15px]">Besichtigungen</h3>
-                <p className="text-stone-500 text-[13px] leading-relaxed">Wir koordinieren und begleiten alle Besichtigungen – professionell und zeitsparend.</p>
-              </div>
-              <div key="05" className="border border-stone-100 bg-white p-8">
-                <p className="font-serif text-5xl font-light text-stone-100 mb-4">05</p>
-                <h3 className="font-medium text-navy mb-2 text-[15px]">Kaufpreisverhandlung</h3>
-                <p className="text-stone-500 text-[13px] leading-relaxed">Wir verhandeln im Sinne unserer Käufer – kompetent und mit Marktkenntnis.</p>
-              </div>
-              <div key="06" className="border border-stone-100 bg-white p-8">
-                <p className="font-serif text-5xl font-light text-stone-100 mb-4">06</p>
-                <h3 className="font-medium text-navy mb-2 text-[15px]">Finanzierung & Abschluss</h3>
-                <p className="text-stone-500 text-[13px] leading-relaxed">Finanzierungsoptimierung, Begleitung zum Notar und Übergabe der Schlüssel.</p>
-              </div>
-          </div>
-        </div>
-      </section>
-      <section className="py-20 bg-navy text-center">
-        <div className="max-w-xl mx-auto px-6">
-          <h2 className="font-serif text-4xl font-light text-white mb-4">Jetzt loslegen</h2>
-          <p className="text-white/55 text-[14px] mb-8">Kostenloses Erstgespräch – unverbindlich und vertraulich.</p>
-          <Link href="/kontakt" className="btn-primary">Anfrage stellen</Link>
+
+      <section className="py-24 lg:py-32 bg-cream">
+        <div className="max-w-[900px] mx-auto px-5 lg:px-10">
+          <Reveal>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-brand mb-5">— Häufige Fragen</p>
+            <h2 className="font-serif font-light text-[clamp(2rem,4vw,3.4rem)] leading-[1.05] mb-14">Antworten zum Kaufprozess.</h2>
+          </Reveal>
+          <FAQ items={FAQS} />
         </div>
       </section>
     </>

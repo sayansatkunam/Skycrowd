@@ -2,20 +2,23 @@
 import { useState } from "react"
 
 export default function FAQ({ items }: { items: { q: string; a: string }[] }) {
-  const [open, setOpen] = useState<number | null>(null)
+  const [open, setOpen] = useState<number | null>(0)
   return (
-    <div className="space-y-0">
-      {items.map((item, i) => (
-        <div key={i} className="faq-item">
-          <button className="faq-q" onClick={() => setOpen(open === i ? null : i)}>
-            <span className="pr-6 text-left">{item.q}</span>
-            <svg className={`w-4 h-4 flex-shrink-0 text-green-DEFAULT transition-transform duration-300 ${open === i ? "rotate-180" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-          <div className={`faq-a ${open === i ? "open" : ""}`}>{item.a}</div>
-        </div>
-      ))}
+    <div>
+      {items.map((item, i) => {
+        const isOpen = open === i
+        return (
+          <div key={i} className="border-b border-line">
+            <button className="faq-q" onClick={() => setOpen(isOpen ? null : i)} aria-expanded={isOpen}>
+              <span className="pr-4">{item.q}</span>
+              <svg className={`faq-icon ${isOpen ? "open" : ""} text-brand`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" /></svg>
+            </button>
+            <div className={`faq-a ${isOpen ? "open" : ""}`}>
+              <div className="faq-a-inner">{item.a}</div>
+            </div>
+          </div>
+        )
+      })}
     </div>
   )
 }
