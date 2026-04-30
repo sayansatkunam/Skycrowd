@@ -1,5 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
+import ArticleIllustration from "@/components/ArticleIllustration"
 import Reveal from "@/components/Reveal"
 import PropertyCard from "@/components/PropertyCard"
 import FAQ from "@/components/FAQ"
@@ -48,7 +49,7 @@ export default function Home() {
         </div>
         <div className="relative max-w-[1400px] mx-auto px-5 lg:px-10 pb-20 lg:pb-28 pt-24 w-full">
           <Reveal>
-            <p className="font-mono text-[11px] tracking-[0.22em] uppercase text-cream/80 mb-6">— Skycrowd AG · Köniz · Seit 2025</p>
+            <p className="font-mono text-[11px] tracking-[0.22em] uppercase text-cream/80 mb-6">— Skycrowd AG · Köniz · Gegründet 2025</p>
             <h1 className="font-serif font-light text-white leading-[0.95] text-[clamp(2.6rem,6.5vw,5.5rem)] max-w-5xl">
               Schweizer Immobilien.<br/>
               <em className="font-serif italic text-cream/95">Mit Substanz vermittelt.</em>
@@ -252,18 +253,18 @@ export default function Home() {
             <Link href="/ratgeber" className="btn-text">Alle Beiträge <span className="ml-2">→</span></Link>
           </div>
           <div className="grid md:grid-cols-3 gap-7">
-            {ARTICLES.slice(0, 3).map((a, i) => (
+            {ARTICLES.slice(0, 3).map((a, i) => a ? (
               <Reveal key={a.slug} delay={i * 80}>
                 <Link href={`/ratgeber/${a.slug}`} className="group block">
                   <div className="overflow-hidden bg-line aspect-[4/3] mb-5">
-                    <Image src={a.image} alt={a.title} width={800} height={600} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700" />
+                    <ArticleIllustration slug={a.slug} className="w-full h-full group-hover:scale-[1.02] transition-transform duration-500" />
                   </div>
                   <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-brand mb-3">— {a.category}</p>
                   <h3 className="font-serif text-2xl font-light leading-tight group-hover:text-brand transition-colors mb-3">{a.title}</h3>
                   <p className="text-[13px] text-ink-muted leading-relaxed line-clamp-2">{a.excerpt}</p>
                 </Link>
               </Reveal>
-            ))}
+            ) : null)}
           </div>
         </div>
       </section>

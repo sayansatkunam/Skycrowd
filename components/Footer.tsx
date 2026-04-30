@@ -25,7 +25,7 @@ export default function Footer() {
 
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10 py-16 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-x-6 gap-y-10">
         <div className="col-span-2">
-          <Logo mono="light" className="h-7 w-auto mb-6" />
+          <Logo light className="h-7 w-auto mb-6" />
           <p className="text-white/55 text-[13px] leading-relaxed mb-6 max-w-xs">Ihr Immobilien-Partner für Ankauf, Verkauf und Finanzierung in Köniz, Liebefeld und der Schweiz.</p>
           <address className="not-italic space-y-1.5 text-[12px] text-white/50">
             <p className="font-medium text-white/75">{COMPANY.legal}</p>
@@ -61,6 +61,7 @@ export default function Footer() {
           { title: "Unternehmen", links: [
             ["/ueber-uns", "Über uns"],
             ["/projekte", "Referenzen"],
+            ["/marktindex", "🟢 Marktindex"],
             ["/kontakt", "Kontakt"],
           ]},
         ].map(col => (

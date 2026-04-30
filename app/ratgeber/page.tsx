@@ -1,5 +1,5 @@
 import Link from "next/link"
-import Image from "next/image"
+import ArticleIllustration from "@/components/ArticleIllustration"
 import Reveal from "@/components/Reveal"
 import { ARTICLES, CATEGORIES } from "@/lib/data"
 import { meta } from "@/lib/seo"
@@ -33,11 +33,11 @@ export default function Page() {
 
       <section className="py-24 lg:py-32 bg-white">
         <div className="max-w-[1400px] mx-auto px-5 lg:px-10 grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
-          {ARTICLES.map((a, i) => (
+          {ARTICLES.filter(a => a != null).map((a, i) => (
             <Reveal key={a.slug} delay={i * 60}>
               <Link href={`/ratgeber/${a.slug}`} className="group block">
                 <div className="overflow-hidden bg-line aspect-[4/3] mb-5">
-                  <Image src={a.image} alt={a.title} width={1000} height={750} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700" />
+                  <ArticleIllustration slug={a.slug} className="w-full h-full group-hover:scale-[1.02] transition-transform duration-500" />
                 </div>
                 <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-brand mb-3">— {a.category} · {a.readMin} Min.</p>
                 <h3 className="font-serif text-2xl font-light leading-tight group-hover:text-brand transition-colors mb-3">{a.title}</h3>

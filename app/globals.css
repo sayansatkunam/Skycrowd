@@ -63,7 +63,7 @@ body { font-family: 'Inter', system-ui, sans-serif; background: #FFF; color: var
 .input-x:focus { outline: none; border-bottom-color: var(--brand); }
 .input-x::placeholder { color: #8A9090; }
 
-.sticky-cta { position: fixed; bottom: 16px; left: 16px; right: 16px; background: var(--brand); color: white; padding: 14px 18px; z-index: 40; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 500; box-shadow: 0 16px 36px rgba(14, 20, 20, 0.20); text-decoration: none; }
+.sticky-cta { position: fixed; bottom: 20px; left: 16px; right: 16px; background: var(--brand); color: white; padding: 15px 20px; z-index: 40; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 500; box-shadow: 0 8px 32px rgba(14, 20, 20, 0.22); text-decoration: none; border-radius: 2px; }
 @media (min-width: 1024px) { .sticky-cta { display: none; } }
 
 input[type="range"] { -webkit-appearance: none; appearance: none; height: 2px; background: #E8E6DE; outline: none; padding: 0; }
