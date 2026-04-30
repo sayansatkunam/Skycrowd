@@ -47,7 +47,7 @@ export default function Page() {
       <section className="py-24 lg:py-32 bg-cream">
         <div className="max-w-[1100px] mx-auto px-5 lg:px-10">
           <Reveal>
-            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-brand mb-5">— Verwaltungsrat</p>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-brand mb-5">— Geschäftsführung</p>
             <h2 className="font-serif font-light text-[clamp(2rem,4vw,3.4rem)] leading-[1.05] mb-16 max-w-3xl">Wer Skycrowd führt.</h2>
           </Reveal>
           <div className="grid md:grid-cols-2 gap-7">

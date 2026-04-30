@@ -49,7 +49,7 @@ export default function Home() {
         </div>
         <div className="relative max-w-[1400px] mx-auto px-5 lg:px-10 pb-20 lg:pb-28 pt-24 w-full">
           <Reveal>
-            <p className="font-mono text-[11px] tracking-[0.22em] uppercase text-cream/80 mb-6">— Skycrowd AG · Köniz · Gegründet 2025</p>
+            <p className="font-mono text-[11px] tracking-[0.22em] uppercase text-cream/80 mb-6">— Skycrowd AG · Bern-Mittelland</p>
             <h1 className="font-serif font-light text-white leading-[0.95] text-[clamp(2.6rem,6.5vw,5.5rem)] max-w-5xl">
               Schweizer Immobilien.<br/>
               <em className="font-serif italic text-cream/95">Mit Substanz vermittelt.</em>

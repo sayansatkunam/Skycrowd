@@ -32,13 +32,13 @@ export const CONTACT = {
 }
 
 // ═════════════════════════════════════════════════════════
-//  TEAM (Verwaltungsrat – aus HR verifiziert)
+//  TEAM (Skycrowd AG – aus HR verifiziert)
 // ═════════════════════════════════════════════════════════
 export const TEAM = [
   {
     slug: 'sayan-satkunam',
     name: 'Sayan Satkunam',
-    role: 'Präsident des Verwaltungsrates',
+    role: 'Geschäftsführer',
     title: 'B. Sc. Banking & Finance',
     spec: 'Finanzierung · Ankauf · Marktanalyse',
     phone: '+41 79 427 72 79',
@@ -54,7 +54,7 @@ export const TEAM = [
   {
     slug: 'sajeevan-satkunam',
     name: 'Sajeevan Satkunam',
-    role: 'Mitglied des Verwaltungsrates',
+    role: 'Co-Geschäftsführer',
     title: 'Immobilienexperte & Bewerter',
     spec: 'Bewertung · Verkauf · Bauleitung',
     phone: '+41 79 666 88 86',
@@ -1023,5 +1023,5 @@ export const STATS = [
   { value: '15+', label: 'Jahre Marktexpertise im Schweizer Immobilienmarkt' },
   { value: 'CHF 80M+', label: 'Transaktionsvolumen über alle Mandate' },
   { value: '25+', label: 'Bankenpartner für Hypothekarfinanzierung' },
-  { value: '100 %', label: 'Direkte Betreuung durch den Verwaltungsrat' },
+  { value: '100 %', label: 'Direkte Betreuung durch die Geschäftsführung' },
 ]
